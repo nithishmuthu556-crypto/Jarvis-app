@@ -21,7 +21,9 @@ jobs:
 
       - run: unzip -o Jarvis_Android_Source*.zip -d project
 
-      - run: sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
+            - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;34.0.0'
 
       - run: gradle -p project --no-daemon assembleDebug
 
