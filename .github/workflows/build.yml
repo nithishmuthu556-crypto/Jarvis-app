@@ -4,9 +4,13 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v6
 
@@ -19,15 +23,18 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - run: unzip -o Jarvis_Android_Source*.zip -d project
-
-            - uses: android-actions/setup-android@v4
+      - uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-35 build-tools;34.0.0'
 
-      - run: gradle -p project --no-daemon assembleDebug
+      - name: Extract Android source
+        run: unzip -o Jarvis_Android_Source*.zip -d project
 
-      - uses: actions/upload-artifact@v4
+      - name: Compile APK
+        run: gradle -p project --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: Jarvis-Android-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
